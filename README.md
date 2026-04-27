@@ -35,8 +35,36 @@ pip install -r pyproject.toml
 
 You can run the MCP server directly using python:
 
-```bash
 python server.py
+```
+
+## Included Clients
+
+This project includes two test clients to demonstrate how to connect to the MCP server.
+
+### 1. Basic STDIO Client (`stdio_client.py`)
+A simple script that connects to the server, lists the available resources/prompts/tools, and executes a test tool call.
+
+```bash
+uv run stdio_client.py
+```
+
+### 2. Gemini Interactive Client (`gemini_client.py`)
+An interactive CLI chatbot powered by Google Gemini. This client gives the LLM access to the MCP server's tools, allowing you to ask for jokes naturally.
+
+**Setup:**
+1. Install the required dependencies (if you haven't already):
+   ```bash
+   uv add google-genai python-dotenv
+   ```
+2. Create a `.env` file in the project root and add your Gemini API key:
+   ```env
+   GEMINI_API_KEY="your_api_key_here"
+   ```
+
+**Run the interactive client:**
+```bash
+uv run gemini_client.py
 ```
 
 ## Debugging and Testing
@@ -73,3 +101,42 @@ To integrate this server into an MCP-compatible client (like Claude Desktop), ad
 ## APIs Used
 
 - [icanhazdadjoke](https://icanhazdadjoke.com/api) - Used for fetching the dad jokes.
+
+### API Examples
+
+**Fetch a random joke:**
+```bash
+curl -H "Accept: application/json" https://icanhazdadjoke.com/
+```
+*Sample Response:*
+```json
+{
+  "id": "R7UfaahVfFd",
+  "joke": "My dog used to chase people on a bike a lot. It got so bad I had to take his bike away.",
+  "status": 200
+}
+```
+
+**Search for a joke by topic:**
+```bash
+curl -H "Accept: application/json" "https://icanhazdadjoke.com/search?term=technology"
+```
+*Sample Response:*
+```json
+{
+  "current_page": 1,
+  "limit": 20,
+  "next_page": 1,
+  "previous_page": 1,
+  "results": [
+    {
+      "id": "1wXgVvq512g",
+      "joke": "I invented a new word! Plagiarism!"
+    }
+  ],
+  "search_term": "technology",
+  "status": 200,
+  "total_jokes": 1,
+  "total_pages": 1
+}
+```
